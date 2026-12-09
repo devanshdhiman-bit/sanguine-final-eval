@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# local overrides only (the committed .env, .env.api files contain no secrets)
+.env.local
+.env.*.local
+mock-api/db.json

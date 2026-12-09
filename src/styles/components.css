@@ -1,0 +1,155 @@
+/* ==========================================================================
+   components.css - styles for the React components added during the migration
+   (modal, tabs, dropdown, toasts, states, tables). Uses the same design tokens
+   as style.css, so light/dark themes keep working.
+   ========================================================================== */
+
+/* ---- Small helpers ---- */
+.wrap { flex-wrap: wrap; }
+.stack { display: grid; gap: 0.8rem; }
+.h3 { font-size: 1.3rem; font-weight: 600; }
+.lead { font-size: 1.1rem; }
+.divider { border: 0; border-top: 1px solid var(--color-line); margin: 0.4rem 0; width: 100%; }
+.text-link { color: var(--color-primary); font-weight: 600; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--color-primary); font-weight: 600; font-size: 0.88rem; text-decoration: underline; cursor: pointer; }
+.bullet-list { list-style: disc; padding-left: 1.2rem; }
+.bullet-list li { margin-bottom: 0.6rem; color: var(--color-ink-soft); }
+.table-wrap { overflow-x: auto; }
+code { background: var(--color-mist); padding: 0.1em 0.4em; border-radius: 6px; font-size: 0.9em; }
+
+/* Keyboard focus ring everywhere (the original CSS only styled the skip link) */
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-offset: 0; }
+main:focus { outline: none; }
+
+/* ---- Accessible radio pills: keep real radios focusable (visually hidden, not display:none) ---- */
+.radio-fieldset { border: 0; padding: 0; margin: 0 0 var(--space-md); min-width: 0; }
+.radio-fieldset legend { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
+.pill-wrap { position: relative; display: inline-block; }
+.urgency-picker .pill-wrap { flex: 1; }
+.bg-picker input, .urgency-picker input { display: block; position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.bg-picker label, .urgency-picker label { display: block; }
+.bg-picker input:focus-visible + label, .urgency-picker input:focus-visible + label { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.pill-wrap label { pointer-events: none; }
+body.dark .bg-picker label, body.dark .urgency-picker label { border-color: var(--color-line); }
+
+/* ---- Form bits ---- */
+.field .error-msg { min-height: 0; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--color-primary); }
+.field-label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+.checkbox-field { margin-bottom: var(--space-sm); }
+.checkbox-field .checkbox-row { align-items: flex-start; }
+.checkbox-field .checkbox-row input { margin-top: 0.2rem; flex: none; }
+.error-msg-inline { color: var(--color-primary); font-size: 0.8rem; margin-top: 0.3rem; }
+.form-error { color: var(--color-primary); font-weight: 600; font-size: 0.9rem; }
+.form-success { color: var(--color-success); font-weight: 600; font-size: 0.9rem; }
+.form-row.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 620px) { .form-row.three { grid-template-columns: 1fr; } }
+.pin-lookup { margin-top: -0.9rem; margin-bottom: 0.4rem; }
+.lookup-msg { font-size: 0.8rem; margin: 0 0 var(--space-sm); color: var(--color-success); }
+.lookup-msg.is-error { color: var(--color-primary); }
+.login-extras { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: var(--space-sm); flex-wrap: wrap; }
+.login-extras .checkbox-field { margin: 0; }
+.demo-creds { display: flex; flex-direction: column; gap: 0.2rem; margin-top: var(--space-sm); padding: 0.8rem 1rem; border: 1.5px dashed var(--color-line); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--color-ink-soft); }
+.search-field input[type="search"] { -webkit-appearance: none; appearance: none; }
+
+/* ---- Notices ---- */
+.demo-notice { background: rgba(242,169,59,0.14); border: 1px solid rgba(242,169,59,0.45); border-radius: var(--radius-sm); padding: 0.7rem 1rem; font-size: 0.88rem; color: var(--color-ink); margin-bottom: var(--space-md); }
+.badge-sample { background: var(--color-mist); color: var(--color-ink-soft); border: 1px dashed var(--color-line); }
+body.dark .badge-sample { background: transparent; }
+
+/* ---- Toast close ---- */
+.toast { align-items: center; }
+.toast-close { background: none; border: 0; color: inherit; font-size: 1.2rem; line-height: 1; padding: 0 0 0 0.4rem; opacity: 0.8; }
+.toast-close:hover { opacity: 1; }
+@media (max-width: 480px) { #toast-root { left: 12px; right: 12px; bottom: 12px; } }
+
+/* ---- Loading / error ---- */
+.loading-state { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: var(--space-lg) 0; color: var(--color-ink-soft); grid-column: 1 / -1; }
+.error-state { grid-column: 1 / -1; text-align: center; padding: var(--space-md); border: 1.5px solid rgba(217,4,41,0.35); background: rgba(217,4,41,0.05); border-radius: var(--radius-md); }
+.error-state strong { display: block; font-family: var(--font-display); margin-bottom: 0.3rem; }
+.empty-action { margin-top: var(--space-sm); }
+
+/* ---- Modal ---- */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(20,20,22,0.55); display: grid; place-items: center; z-index: 500; padding: 1rem; overflow-y: auto; animation: fade-up 180ms var(--ease) both; }
+.modal { background: var(--color-white); color: var(--color-ink); border-radius: var(--radius-md); width: min(560px, 100%); max-height: calc(100vh - 2rem); overflow-y: auto; box-shadow: var(--shadow-lift); padding: var(--space-md); }
+.modal:focus { outline: none; }
+.modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: var(--space-sm); }
+.modal-header h2 { font-size: 1.35rem; margin: 0; }
+.modal-close { background: none; border: 0; font-size: 1.8rem; line-height: 1; color: var(--color-ink-soft); padding: 0 0.3rem; border-radius: 8px; }
+.modal-close:hover { color: var(--color-primary); }
+.modal-footer, .modal-actions { display: flex; justify-content: flex-end; gap: 0.7rem; flex-wrap: wrap; margin-top: var(--space-md); }
+.modal .form-card { box-shadow: none; padding: 0; border: 0; background: transparent; }
+
+/* ---- Tabs ---- */
+.tab-list { display: flex; gap: 0.4rem; border-bottom: 1px solid var(--color-line); margin-bottom: var(--space-md); overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.7rem 1rem; font-weight: 600; font-size: 0.92rem; color: var(--color-ink-soft); white-space: nowrap; display: inline-flex; gap: 0.5rem; align-items: center; margin-bottom: -1px; }
+.tab:hover { color: var(--color-ink); }
+.tab.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+.tab-badge { background: var(--color-primary); color: #fff; border-radius: 99px; font-size: 0.72rem; padding: 0.05rem 0.5rem; }
+.tab-panel:focus { outline: none; }
+
+/* ---- Dropdown ---- */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-menu { position: absolute; top: calc(100% + 6px); z-index: 200; min-width: 200px; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-sm); box-shadow: var(--shadow-lift); padding: 0.3rem; display: grid; }
+.dropdown-menu.align-left { left: 0; }
+.dropdown-menu.align-right { right: 0; }
+.dropdown-item { background: none; border: 0; text-align: left; padding: 0.6rem 0.8rem; border-radius: 8px; font-size: 0.88rem; color: var(--color-ink); }
+.dropdown-item:hover, .dropdown-item:focus-visible { background: var(--color-mist); outline-offset: -2px; }
+.dropdown-item.active { font-weight: 700; color: var(--color-primary); }
+.dropdown-item.active::before { content: '✓ '; }
+
+/* ---- Cards, lists, toolbars ---- */
+.card-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 0.6rem; }
+.card-actions .muted { font-size: 0.8rem; }
+.manage-row { border-top: 1px solid var(--color-line); margin-top: 0.4rem; }
+.donor-card .card-actions { margin-top: 0.6rem; }
+.request-card { display: flex; flex-direction: column; }
+.request-card.is-fulfilled { opacity: 0.75; }
+.compat-line { font-size: 0.8rem; margin-bottom: 0.2rem; }
+.results-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: var(--space-sm); flex-wrap: wrap; }
+.row-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.detail-list { margin: 0 0 var(--space-sm); display: grid; gap: 0.7rem; }
+.detail-list > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-line); padding-bottom: 0.6rem; }
+.detail-list dt { color: var(--color-ink-soft); font-size: 0.88rem; }
+.detail-list dd { margin: 0; font-weight: 600; text-align: right; }
+.mini-card { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); align-items: flex-start; }
+.activity-list { display: grid; gap: 0.7rem; }
+.activity-list li { display: flex; gap: 0.7rem; align-items: baseline; font-size: 0.9rem; }
+.activity-list li > span:nth-child(2) { flex: 1; }
+.activity-list time { white-space: nowrap; font-size: 0.78rem; }
+.activity-list .badge { margin-left: 0.5rem; font-size: 0.68rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--color-primary); }
+.dot-request { background: var(--color-urgency); }
+.dot-camp { background: var(--color-success); }
+.sub-nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.sub-nav a { padding: 0.5rem 1rem; border-radius: 99px; font-weight: 600; font-size: 0.88rem; color: var(--color-ink-soft); border: 1.5px solid var(--color-line); }
+.sub-nav a[aria-current="page"] { background: var(--gradient-pulse); border-color: transparent; color: #fff; }
+.dash-toolbar { margin-bottom: var(--space-md); }
+.demo-tools code { font-size: 0.85em; }
+.acc-heading { margin: 0; font-size: inherit; }
+.accordion-item .acc-trigger { width: 100%; }
+.acc-panel[hidden] { display: block; }          /* keep the CSS max-height animation working... */
+.accordion-item:not(.open) .acc-panel { visibility: hidden; }  /* ...but hide it from keyboard + screen readers */
+.group-btn { background: none; border: 0; padding: 0.2rem; border-radius: 8px; }
+.compat th[scope="row"] { text-align: left; font-weight: inherit; }
+.compat tr.active-row { background: rgba(217,4,41,0.08); }
+.checker-ok { color: var(--color-success); font-weight: 600; margin: 0; }
+.checker-issues { margin: 0; }
+.gallery-grid { list-style: none; padding: 0; margin: 0; }
+
+/* ---- Emergency bar bits ---- */
+.bar-actions { display: flex; align-items: center; gap: 0.6rem; }
+.bar-dismiss { background: none; border: 0; color: #fff; font-size: 1.4rem; line-height: 1; padding: 0 0.3rem; opacity: 0.8; }
+.bar-dismiss:hover { opacity: 1; }
+@media (max-width: 480px) { .bar-actions { width: 100%; } .bar-actions .btn { flex: 1; } }
+
+/* ---- Mobile nav: buttons styled like the links ---- */
+.mobile-nav-more button { display: flex; align-items: center; min-height: 44px; padding: 0.55rem 0.25rem; background: none; border: 0; border-bottom: 1px solid var(--color-line); font-size: 1rem; font-weight: 500; color: var(--color-ink-soft); text-align: left; }
+.mobile-nav-more button:last-child { border-bottom: none; }
+
+/* The original CSS targets the mobile menu links as <a>; NavLink renders <a> too, so this
+   keeps hidden menu items out of the tab order while the panel is collapsed. */
+@media (max-width: 860px) {
+  .mobile-nav [hidden] { display: none; }
+}

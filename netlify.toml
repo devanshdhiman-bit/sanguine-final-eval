@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback so deep links like /donors/abc work after a refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
